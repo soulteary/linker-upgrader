@@ -17,6 +17,9 @@ import (
 	"time"
 )
 
+// VERSION is set by GoReleaser at link time.
+var VERSION = "dev"
+
 //go:embed .github/banner.jpg
 var bannerFS embed.FS
 
@@ -987,6 +990,7 @@ func main() {
 
 	// 启动服务器
 	log.Printf("程序升级系统启动成功")
+	log.Printf("程序版本: %s", VERSION)
 	log.Printf("配置文件: %s", *configPath)
 	log.Printf("访问地址: http://localhost%s", appConfig.Port)
 	log.Printf("目标目录: %s", appConfig.TargetDir)
